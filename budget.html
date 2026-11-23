@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="SpendWise helps students record income, organise everyday expenses, plan a monthly budget and understand their spending habits.">
+  <title>Budget planner — SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="budget">
+  <div class="app-shell">
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="index.html" aria-label="SpendWise dashboard">
+            <span class="brand-mark">S<span>.</span></span>
+            <span class="brand-copy"><strong>SpendWise</strong><small>STUDENT FINANCE</small></span>
+          </a>
+          <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <p class="mobile-drawer-label">YOUR MONEY</p>
+            <a class="nav-link" data-page="dashboard" href="index.html">Dashboard</a>
+            <a class="nav-link" data-page="transactions" href="transactions.html">Transactions</a>
+            <a class="nav-link" data-page="budget" href="budget.html">Budget planner</a>
+            <a class="nav-link" data-page="analytics" href="analytics.html">Analytics</a>
+            <a class="nav-link" data-page="settings" href="settings.html">Settings</a>
+            <div class="mobile-drawer-note"><strong>SpendWise</strong><span>Your money, more clearly.</span></div>
+          </nav>
+          <div class="topbar-actions">
+            <span class="topbar-date" id="topbar-date"></span>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true">☾</span></button>
+            <a class="topbar-add" href="transactions.html#transaction-editor"><span aria-hidden="true">＋</span><span class="add-label">Add transaction</span></a>
+          </div>
+        </div>
+      </header>
+      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+      <div class="page-heading-bar">
+        <div>
+          <p class="eyebrow" id="page-eyebrow"></p>
+          <h1 id="page-title"></h1>
+        </div>
+        <p class="page-heading-note">A little clarity goes a long way.</p>
+      </div>
+      <div class="view-container">
+        <div id="app-view" aria-live="polite">
+<section class="section-intro"><div><h2>Give every rupee a purpose.</h2><p>Set a monthly limit and see how much room you have left.</p></div><div class="section-pill"><span class="live-dot"></span> <span data-bind="current-month"></span></div></section>
+<section class="budget-page-grid">
+  <article class="panel budget-panel budget-panel-expanded" data-budget-overview>
+  <div class="panel-heading">
+    <div><span class="section-kicker">SPENDING LIMIT</span><h2>Your monthly budget</h2><p>A little awareness can go a long way.</p></div>
+    <span class="panel-heading-icon" aria-hidden="true" title="Budget planner">▦</span>
+  </div>
+  <div class="budget-visual">
+    <svg class="budget-ring" viewBox="0 0 140 140" role="img" aria-label="Monthly budget progress">
+      <circle cx="70" cy="70" r="55" class="ring-track"></circle>
+      <circle cx="70" cy="70" r="55" class="ring-progress neutral" data-field="ring-progress" stroke-dasharray="345.575 345.575" stroke-dashoffset="345.575" transform="rotate(-90 70 70)"></circle>
+    </svg>
+    <div class="ring-label"><span data-field="percent">—</span><strong data-field="spent">₹0</strong><small data-field="budget-caption">monthly limit not set</small></div>
+  </div>
+  <div class="budget-remaining-line"><span data-field="remaining-label">Monthly budget</span><strong data-field="remaining-value">Not set</strong></div>
+  <div class="budget-progress-track"><div class="budget-progress-fill neutral" data-field="progress-fill"></div></div>
+  <div class="budget-status-note neutral" data-field="status-note"><span class="status-dot"></span><div><strong data-field="status-label">Set a monthly budget</strong><p data-field="status-detail">Choose a spending limit to start tracking your plan.</p></div></div>
+  
+</article>
+  <article class="panel budget-edit-panel">
+    <span class="section-kicker">YOUR SPENDING PLAN</span><h2>Set your monthly budget</h2>
+    <p class="panel-description">Choose an amount that feels realistic for your student life. You can change it whenever you need.</p>
+    <form class="budget-edit-form" id="budget-form">
+      <label for="budget-input">Monthly budget (INR)</label>
+      <div class="currency-input budget-input"><span>₹</span><input id="budget-input" name="budget" type="number" min="0" step="1" placeholder="e.g. 10000" required></div>
+      <div class="budget-presets"><span>Quick set:</span><button type="button" data-budget-preset="3000">₹3,000</button><button type="button" data-budget-preset="5000">₹5,000</button><button type="button" data-budget-preset="10000">₹10,000</button><button type="button" data-budget-preset="15000">₹15,000</button><button type="button" data-budget-preset="20000">₹20,000</button></div>
+      <button class="button button-primary" type="submit">Review budget change</button>
+      <p class="form-feedback" id="budget-feedback" role="status" hidden></p>
+    </form>
+    <div class="budget-explainer"><span aria-hidden="true">✦</span><div><strong>How does SpendWise protect your plan?</strong><p>New expense entries are checked against your recorded income and monthly budget. This keeps the records within your plan; it cannot stop payments made outside this app.</p></div></div>
+  </article>
+</section>
+<section class="panel budget-advice-panel"><div class="advice-icon" aria-hidden="true">◎</div><div><h2 data-bind="advice-title">Set a monthly budget</h2><p data-bind="advice-description">Set a budget to begin monitoring monthly expenses.</p></div></section>
+
+        </div>
+        <footer class="app-footer">
+          <span>SpendWise</span>
+          <span>Your money, more clearly.</span>
+          <span>Plan thoughtfully · Spend confidently</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="confirm-dialog" id="confirmation-dialog" aria-labelledby="confirm-title">
+    <section class="confirm-modal">
+      <span class="confirm-icon purple-soft" id="confirm-icon" aria-hidden="true">✓</span>
+      <span class="section-kicker" id="confirm-kicker">PLEASE CHECK THE DETAILS</span>
+      <h2 id="confirm-title">Confirm this action</h2>
+      <p class="confirm-description" id="confirm-description"></p>
+      <div class="confirm-details" id="confirm-details"></div>
+      <template id="confirm-detail-template">
+        <div class="confirm-detail"><span data-field="label"></span><strong data-field="value"></strong></div>
+      </template>
+      <p class="confirm-warning" id="confirm-warning" hidden></p>
+      <div class="confirm-actions">
+        <button class="button button-quiet" id="confirm-cancel" type="button">Go back</button>
+        <button class="button button-primary" id="confirm-accept" type="button">Confirm</button>
+      </div>
+    </section>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

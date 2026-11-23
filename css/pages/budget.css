@@ -1,0 +1,23 @@
+/* Budget planner page styles. */
+
+.budget-page-grid { display: grid; grid-template-columns: minmax(300px, .85fr) minmax(0, 1.25fr); align-items: stretch; gap: 18px; }
+.budget-panel-expanded { padding: 24px; }
+.budget-panel-expanded .budget-visual { margin-top: 9px; margin-bottom: 16px; transform: scale(1.08); }
+.budget-panel-expanded .budget-status-note { margin-top: 20px; }
+.budget-edit-panel h2 { margin: 5px 0 7px; font: 800 19px Manrope, sans-serif; letter-spacing: -.55px; }
+.panel-description { color: var(--muted); font-size: 11px; line-height: 1.7; max-width: 450px; margin: 0 0 24px; }
+.budget-edit-form { max-width: 500px; display: flex; flex-direction: column; gap: 10px; }
+.budget-input { margin-top: -2px; }
+.budget-presets { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 3px 0 8px; }
+.budget-presets > span { font-size: 10px; color: var(--muted); margin-right: 2px; }
+.budget-presets button { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 8px; padding: 7px 9px; font-size: 9px; }
+.budget-presets button:hover, .budget-presets button.preset-active { color: var(--purple); border-color: #C4B5FD; background: var(--purple-soft); }
+.budget-edit-form .button { align-self: flex-start; margin-top: 3px; }
+.budget-explainer { display: flex; gap: 11px; margin-top: 27px; padding: 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--subtle); }
+.budget-explainer > span { color: var(--purple); font-size: 18px; }
+.budget-explainer strong { color: var(--text); font-size: 10px; }
+.budget-explainer p { color: var(--muted); font-size: 10px; line-height: 1.55; margin: 5px 0 0; }
+.budget-advice-panel { display: flex; gap: 13px; align-items: flex-start; margin-top: 18px; }
+.advice-icon { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; background: var(--purple-soft); color: var(--purple); border-radius: 12px; font-size: 22px; }
+.budget-advice-panel h2 { margin: 1px 0 5px; color: var(--text); font: 800 13px Manrope, sans-serif; }
+.budget-advice-panel p { color: var(--muted); font-size: 10.5px; line-height: 1.6; max-width: 750px; margin: 0; }

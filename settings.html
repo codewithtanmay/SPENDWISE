@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="SpendWise helps students record income, organise everyday expenses, plan a monthly budget and understand their spending habits.">
+  <title>Settings — SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="settings">
+  <div class="app-shell">
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="index.html" aria-label="SpendWise dashboard">
+            <span class="brand-mark">S<span>.</span></span>
+            <span class="brand-copy"><strong>SpendWise</strong><small>STUDENT FINANCE</small></span>
+          </a>
+          <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <p class="mobile-drawer-label">YOUR MONEY</p>
+            <a class="nav-link" data-page="dashboard" href="index.html">Dashboard</a>
+            <a class="nav-link" data-page="transactions" href="transactions.html">Transactions</a>
+            <a class="nav-link" data-page="budget" href="budget.html">Budget planner</a>
+            <a class="nav-link" data-page="analytics" href="analytics.html">Analytics</a>
+            <a class="nav-link" data-page="settings" href="settings.html">Settings</a>
+            <div class="mobile-drawer-note"><strong>SpendWise</strong><span>Your money, more clearly.</span></div>
+          </nav>
+          <div class="topbar-actions">
+            <span class="topbar-date" id="topbar-date"></span>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true">☾</span></button>
+            <a class="topbar-add" href="transactions.html#transaction-editor"><span aria-hidden="true">＋</span><span class="add-label">Add transaction</span></a>
+          </div>
+        </div>
+      </header>
+      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+      <div class="page-heading-bar">
+        <div>
+          <p class="eyebrow" id="page-eyebrow"></p>
+          <h1 id="page-title"></h1>
+        </div>
+        <p class="page-heading-note">A little clarity goes a long way.</p>
+      </div>
+      <div class="view-container">
+        <div id="app-view" aria-live="polite">
+<section class="section-intro"><div><h2>Make SpendWise yours.</h2><p>Choose how you organise and view your money.</p></div></section>
+<div class="settings-stack">
+  <article class="panel setting-row-panel"><div class="setting-icon purple-soft" aria-hidden="true">◐</div><div class="setting-copy"><h2>Appearance</h2><p>Choose a look that's comfortable for you. Your preference is saved in this browser.</p></div><button type="button" class="theme-choice" id="settings-theme-toggle"><span aria-hidden="true">☾</span><span data-bind="theme-label">Switch to dark</span></button></article>
+  <article class="panel category-manager-panel">
+    <div class="panel-heading"><div><span class="section-kicker">MAKE IT YOURS</span><h2>Manage categories</h2><p>Add or remove labels to match the way you use your money.</p></div><span class="panel-heading-icon" aria-hidden="true" title="Manage categories">▤</span></div>
+    <div class="category-type-switch"><button type="button" data-category-type="expense" class="selected">Expense categories</button><button type="button" data-category-type="income">Income categories</button></div>
+    <form id="category-form" class="category-add-form"><label class="field"><span>New category name</span><input name="categoryName" type="text" maxlength="24" placeholder="e.g. Coffee runs" required></label><button type="submit" class="button button-primary">Add category</button></form>
+    <p class="form-feedback" id="category-feedback" role="status" hidden></p>
+    <div class="category-chip-list" id="category-chip-list"></div>
+    <p class="category-manager-hint"><strong>Remove a category:</strong> Select the × beside any category. Categories used by saved transactions must be cleared from those transactions first. Keep at least one category in each list.</p>
+  </article>
+  <p class="settings-feedback" id="settings-feedback" role="status" hidden></p>
+  <article class="panel setting-row-panel"><div class="setting-icon blue-soft" aria-hidden="true">⇩</div><div class="setting-copy"><h2>Export your transactions</h2><p>Download your saved records as a CSV file that opens in spreadsheet apps.</p></div><button type="button" class="button button-outline" data-action="export-csv">Download CSV</button></article>
+  <article class="panel setting-row-panel"><div class="setting-icon green-soft" aria-hidden="true">✦</div><div class="setting-copy"><h2>Explore sample activity</h2><p>Load example income and expenses to see how the dashboard and spending summaries work.</p></div><button type="button" class="button button-outline" data-action="load-demo">Load sample data</button></article>
+  <article class="panel setting-row-panel danger-setting"><div class="setting-icon red-soft" aria-hidden="true">⌫</div><div class="setting-copy"><h2>Clear saved data</h2><p>Remove transactions, custom categories and budget preferences. The appearance will return to light mode.</p></div><button type="button" class="button button-danger-outline" data-action="clear-data">Clear all data</button></article>
+  <article class="panel about-panel"><div class="about-logo">S<span>.</span></div><div><span class="section-kicker">A LITTLE ABOUT SPENDWISE</span><h2>Money, made easier to understand.</h2><p>SpendWise is a simple money companion for student life. Keep everyday income and purchases together, organise them into categories, set a monthly spending plan and see where your money goes. Your entries are saved in this browser, so you can return to your records on this device without creating an account.</p><div class="technology-chips"><span>Everyday tracking</span><span>Monthly planning</span><span>Spending insights</span><span>Saved on this device</span></div></div></article>
+</div>
+<template id="category-chip-template"><span class="managed-category-chip"><span data-field="category-name"></span><small data-field="category-kind"></small><button type="button" data-action="remove-category" aria-label="Remove category" title="Remove category"><span aria-hidden="true">×</span></button></span></template>
+
+        </div>
+        <footer class="app-footer">
+          <span>SpendWise</span>
+          <span>Your money, more clearly.</span>
+          <span>Plan thoughtfully · Spend confidently</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="confirm-dialog" id="confirmation-dialog" aria-labelledby="confirm-title">
+    <section class="confirm-modal">
+      <span class="confirm-icon purple-soft" id="confirm-icon" aria-hidden="true">✓</span>
+      <span class="section-kicker" id="confirm-kicker">PLEASE CHECK THE DETAILS</span>
+      <h2 id="confirm-title">Confirm this action</h2>
+      <p class="confirm-description" id="confirm-description"></p>
+      <div class="confirm-details" id="confirm-details"></div>
+      <template id="confirm-detail-template">
+        <div class="confirm-detail"><span data-field="label"></span><strong data-field="value"></strong></div>
+      </template>
+      <p class="confirm-warning" id="confirm-warning" hidden></p>
+      <div class="confirm-actions">
+        <button class="button button-quiet" id="confirm-cancel" type="button">Go back</button>
+        <button class="button button-primary" id="confirm-accept" type="button">Confirm</button>
+      </div>
+    </section>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

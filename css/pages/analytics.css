@@ -1,0 +1,28 @@
+/* Analytics page styles. */
+
+.analytics-stack { display: flex; flex-direction: column; gap: 18px; }
+.analytics-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.analytics-stat { display: flex; flex-direction: column; align-items: flex-start; padding: 18px; }
+.analytics-stat-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; margin-bottom: 13px; font-size: 17px; }
+.purple-soft { background: var(--purple-soft); color: var(--purple); }
+.green-soft { background: var(--success-soft); color: var(--success); }
+.amber-soft { background: var(--warning-soft); color: var(--warning); }
+.red-soft { background: var(--danger-soft); color: var(--danger); }
+.analytics-stat-label { color: var(--muted); font-size: 9px; font-weight: 700; min-height: 25px; }
+.analytics-stat > strong { color: var(--text); font: 800 23px/1.25 Manrope, sans-serif; letter-spacing: -.6px; margin: 4px 0; max-width: 100%; overflow-wrap: anywhere; }
+.analytics-stat > strong.stat-category { font-size: 16px; }
+.analytics-stat > small { color: var(--muted); font-size: 9px; line-height: 1.45; }
+.truncate-text { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.category-analytics-panel { padding: 24px; }
+.analytics-total { display: flex; flex-direction: column; align-items: flex-end; color: var(--text); font: 800 16px Manrope, sans-serif; white-space: nowrap; }
+.analytics-total small { color: var(--muted); font: 500 9px 'DM Sans', sans-serif; margin-top: 4px; }
+.category-bar-list { display: flex; flex-direction: column; gap: 19px; }
+.category-bar-row { display: grid; grid-template-columns: minmax(155px, .7fr) minmax(80px, 1.35fr) 84px; align-items: center; gap: 14px; }
+.category-bar-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.category-bar-title strong { color: var(--text); font-size: 10.5px; font-weight: 600; }
+.small-category-icon { width: 31px; height: 31px; flex-basis: 31px; border-radius: 10px; font-size: 14px; }
+.category-bar-amount { color: var(--text); margin-left: auto; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.category-track { height: 8px; }
+.category-fill { height: 100%; border-radius: inherit; min-width: 3px; }
+.category-share { color: var(--muted); font-size: 9px; text-align: right; white-space: nowrap; }
+.analytics-empty { min-height: 245px; }

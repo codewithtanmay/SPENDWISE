@@ -4,12 +4,45 @@ SpendWise is a simple personal-finance companion designed for students. It helps
 
 ## Run the website
 
-
 1. Open `index.html` in a modern browser.
 2. For the most reliable browser storage behavior, open the folder in VS Code and use the Live Server extension.
 3. Open **Settings → Explore sample activity** to load example records.
 
 This is a static frontend website. It does not need React, Vite, npm, a backend, or a database.
+
+## Project structure
+
+```text
+SpendWise/
+├── index.html                 # Dashboard page
+├── transactions.html          # Transaction entry and history page
+├── budget.html                # Monthly budget page
+├── analytics.html             # Spending analytics page
+├── settings.html              # Preferences and category management page
+│
+├── css/
+│   ├── style.css              # CSS entry point (imports the modules)
+│   ├── base.css               # Theme variables, reset and document defaults
+│   ├── layout.css             # Header, navigation and page layout
+│   ├── components.css         # Shared panels, cards, buttons and forms
+│   ├── responsive.css         # Tablet, mobile and reduced-motion rules
+│   └── pages/
+│       ├── dashboard.css
+│       ├── transactions.css
+│       ├── budget.css
+│       ├── analytics.css
+│       └── settings.css
+│
+├── js/
+│   ├── app.js                 # Starts the current page and updates shared UI
+│   ├── events.js              # Click, input, change and form event listeners
+│   ├── core/                  # Configuration, state, storage and calculations
+│   ├── components/            # Shared DOM update functions
+│   ├── pages/                 # Page-specific data and DOM updates
+│   └── actions/               # Transaction, budget, category and settings actions
+│
+└── Documentation files...
+```
 
 ## Main sections
 
@@ -52,19 +85,6 @@ The **Download CSV** option in Settings exports the saved transactions as `spend
 - **localStorage:** saves transactions, budget, the user’s chosen income and expense categories, and theme preference in the current browser profile.
 
 There is no server-side storage or account synchronization. Data is specific to the current browser and device.
-
-## Folder structure
-
-```text
-SpendWise_Vanilla_App/
-├── index.html
-├── README.md
-├── .gitignore
-├── css/
-│   └── style.css
-└── js/
-    └── app.js
-```
 
 ## Important JavaScript functions
 

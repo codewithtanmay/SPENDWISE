@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="SpendWise helps students record income, organise everyday expenses, plan a monthly budget and understand their spending habits.">
+  <title>Spending analytics — SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="analytics">
+  <div class="app-shell">
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="index.html" aria-label="SpendWise dashboard">
+            <span class="brand-mark">S<span>.</span></span>
+            <span class="brand-copy"><strong>SpendWise</strong><small>STUDENT FINANCE</small></span>
+          </a>
+          <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <p class="mobile-drawer-label">YOUR MONEY</p>
+            <a class="nav-link" data-page="dashboard" href="index.html">Dashboard</a>
+            <a class="nav-link" data-page="transactions" href="transactions.html">Transactions</a>
+            <a class="nav-link" data-page="budget" href="budget.html">Budget planner</a>
+            <a class="nav-link" data-page="analytics" href="analytics.html">Analytics</a>
+            <a class="nav-link" data-page="settings" href="settings.html">Settings</a>
+            <div class="mobile-drawer-note"><strong>SpendWise</strong><span>Your money, more clearly.</span></div>
+          </nav>
+          <div class="topbar-actions">
+            <span class="topbar-date" id="topbar-date"></span>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true">☾</span></button>
+            <a class="topbar-add" href="transactions.html#transaction-editor"><span aria-hidden="true">＋</span><span class="add-label">Add transaction</span></a>
+          </div>
+        </div>
+      </header>
+      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+      <div class="page-heading-bar">
+        <div>
+          <p class="eyebrow" id="page-eyebrow"></p>
+          <h1 id="page-title"></h1>
+        </div>
+        <p class="page-heading-note">A little clarity goes a long way.</p>
+      </div>
+      <div class="view-container">
+        <div id="app-view" aria-live="polite">
+<section class="section-intro"><div><h2>Know your spending habits.</h2><p>Simple insights based on the transactions you've recorded.</p></div><div class="section-pill" data-bind="analytics-month"></div></section>
+<div class="analytics-stack">
+  <div class="analytics-stat-grid">
+    <article class="panel analytics-stat"><span class="analytics-stat-icon purple-soft">▥</span><span class="analytics-stat-label">Transactions this month</span><strong data-bind="transaction-count">0</strong><small>Income and expenses combined</small></article>
+    <article class="panel analytics-stat"><span class="analytics-stat-icon green-soft">↗</span><span class="analytics-stat-label">Average daily spend</span><strong data-bind="daily-average">₹0</strong><small>Expenses divided by elapsed days</small></article>
+    <article class="panel analytics-stat"><span class="analytics-stat-icon amber-soft">✦</span><span class="analytics-stat-label">Top spending category</span><strong class="stat-category" data-bind="top-category">—</strong><small data-bind="top-category-amount">Add an expense to begin</small></article>
+    <article class="panel analytics-stat"><span class="analytics-stat-icon red-soft">↘</span><span class="analytics-stat-label">Largest expense</span><strong data-bind="largest-expense">₹0</strong><small class="truncate-text" data-bind="largest-expense-name">No expenses this month</small></article>
+  </div>
+  <article class="panel category-analytics-panel">
+    <div class="panel-heading"><div><span class="section-kicker">WHERE IT GOES</span><h2>Spending by category</h2><p>Expense breakdown for <span data-bind="category-month"></span>.</p></div><span class="analytics-total"><span data-bind="total-spent">₹0</span> <small>total spent</small></span></div>
+    <div class="category-bar-list" id="category-analytics-list"></div>
+    <div class="empty-state analytics-empty" id="analytics-empty" hidden><span class="empty-illustration" aria-hidden="true">▥</span><strong>No spending data yet</strong><p>Add a few expenses to see how your spending is divided.</p><a class="button button-primary" href="transactions.html#transaction-editor">＋ Add transaction</a></div>
+  </article>
+</div>
+<template id="category-analytics-template"><div class="category-bar-row"><div class="category-bar-title"><span class="category-icon small-category-icon" data-field="category-icon" aria-hidden="true"></span><strong data-field="category"></strong><span class="category-bar-amount" data-field="amount"></span></div><div class="category-track"><div class="category-fill" data-field="bar"></div></div><span class="category-share" data-field="share"></span></div></template>
+
+        </div>
+        <footer class="app-footer">
+          <span>SpendWise</span>
+          <span>Your money, more clearly.</span>
+          <span>Plan thoughtfully · Spend confidently</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="confirm-dialog" id="confirmation-dialog" aria-labelledby="confirm-title">
+    <section class="confirm-modal">
+      <span class="confirm-icon purple-soft" id="confirm-icon" aria-hidden="true">✓</span>
+      <span class="section-kicker" id="confirm-kicker">PLEASE CHECK THE DETAILS</span>
+      <h2 id="confirm-title">Confirm this action</h2>
+      <p class="confirm-description" id="confirm-description"></p>
+      <div class="confirm-details" id="confirm-details"></div>
+      <template id="confirm-detail-template">
+        <div class="confirm-detail"><span data-field="label"></span><strong data-field="value"></strong></div>
+      </template>
+      <p class="confirm-warning" id="confirm-warning" hidden></p>
+      <div class="confirm-actions">
+        <button class="button button-quiet" id="confirm-cancel" type="button">Go back</button>
+        <button class="button button-primary" id="confirm-accept" type="button">Confirm</button>
+      </div>
+    </section>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

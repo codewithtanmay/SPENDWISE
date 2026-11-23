@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="SpendWise helps students record income, organise everyday expenses, plan a monthly budget and understand their spending habits.">
+  <title>Transactions — SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-page="transactions">
+  <div class="app-shell">
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="index.html" aria-label="SpendWise dashboard">
+            <span class="brand-mark">S<span>.</span></span>
+            <span class="brand-copy"><strong>SpendWise</strong><small>STUDENT FINANCE</small></span>
+          </a>
+          <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <p class="mobile-drawer-label">YOUR MONEY</p>
+            <a class="nav-link" data-page="dashboard" href="index.html">Dashboard</a>
+            <a class="nav-link" data-page="transactions" href="transactions.html">Transactions</a>
+            <a class="nav-link" data-page="budget" href="budget.html">Budget planner</a>
+            <a class="nav-link" data-page="analytics" href="analytics.html">Analytics</a>
+            <a class="nav-link" data-page="settings" href="settings.html">Settings</a>
+            <div class="mobile-drawer-note"><strong>SpendWise</strong><span>Your money, more clearly.</span></div>
+          </nav>
+          <div class="topbar-actions">
+            <span class="topbar-date" id="topbar-date"></span>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true">☾</span></button>
+            <a class="topbar-add" href="transactions.html#transaction-editor"><span aria-hidden="true">＋</span><span class="add-label">Add transaction</span></a>
+          </div>
+        </div>
+      </header>
+      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
+      <div class="page-heading-bar">
+        <div>
+          <p class="eyebrow" id="page-eyebrow"></p>
+          <h1 id="page-title"></h1>
+        </div>
+        <p class="page-heading-note">A little clarity goes a long way.</p>
+      </div>
+      <div class="view-container">
+        <div id="app-view" aria-live="polite">
+<section class="section-intro"><div><h2>Every rupee, accounted for.</h2><p>Record income and expenses, then search or filter your history.</p></div><div class="section-pill"><span class="live-dot"></span> <span data-bind="total-records">0</span> total records</div></section>
+<section class="transactions-page-grid">
+  <article class="panel form-panel" id="transaction-editor">
+    <div class="panel-heading form-panel-heading"><div><span class="section-kicker">TRANSACTION DETAILS</span><h2 data-bind="form-title">Add a transaction</h2><p>Keep each entry clear and easy to recognize.</p></div></div>
+    <form class="transaction-form" id="transaction-form" novalidate>
+      <div class="type-switch" role="group" aria-label="Transaction type">
+        <button type="button" data-form-type="expense" class="selected expense-selected"><span>↘</span> Expense</button>
+        <button type="button" data-form-type="income"><span>↗</span> Income</button>
+      </div>
+      <div class="form-grid">
+        <label class="field full-field"><span>Amount <b>*</b></span><div class="currency-input"><span>₹</span><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required></div></label>
+        <label class="field"><span>Category <b>*</b></span><select name="category" required><option value="Food &amp; Dining">Food &amp; Dining</option></select></label>
+        <label class="field"><span>Date <b>*</b></span><input name="date" type="date" required></label>
+        <label class="field full-field"><span>Description <b>*</b></span><input name="description" type="text" maxlength="80" placeholder="e.g. Lunch at campus" required></label>
+        <label class="field full-field"><span>Payment method</span><select name="paymentMethod"><option>UPI</option><option>Cash</option><option>Debit Card</option><option>Credit Card</option><option>Bank Transfer</option><option>Other</option></select></label>
+      </div>
+      <p class="form-note">Expense entries are checked against your recorded income and monthly budget.</p>
+      <p class="form-feedback" id="transaction-feedback" role="status" aria-live="polite" hidden></p>
+      <div class="form-actions"><button type="button" class="button button-quiet" data-action="cancel-edit" hidden>Cancel</button><button type="submit" class="button button-primary form-submit" data-bind="submit-label">＋ Add transaction</button></div>
+    </form>
+  </article>
+  <article class="panel transaction-list-panel">
+    <div class="panel-heading transaction-list-heading"><div><span class="section-kicker">YOUR ACTIVITY</span><h2>All transactions</h2><p data-bind="filter-count">0 records matching your filters.</p></div></div>
+    <div class="transaction-filters">
+      <label class="search-control"><span aria-hidden="true">⌕</span><input id="transaction-search" type="search" placeholder="Search transactions..." aria-label="Search transactions"></label>
+      <select id="type-filter" aria-label="Filter by transaction type"><option value="all">All types</option><option value="expense">Expenses</option><option value="income">Income</option></select>
+      <select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option></select>
+      <select id="month-filter" aria-label="Filter by month"><option value="all">All months</option></select>
+    </div>
+    <div class="transaction-list" id="transaction-list-results"></div>
+    <div class="empty-state" id="transaction-list-empty" hidden><span class="empty-illustration" aria-hidden="true">₹</span><strong>No transactions found</strong><p>Try another search or filter, or add a new transaction.</p><a class="button button-primary" href="#transaction-editor">＋ Add transaction</a></div>
+  </article>
+</section>
+<template id="transaction-row-template">
+  <article class="transaction-row">
+    <span class="category-icon" data-field="category-icon" aria-hidden="true"></span>
+    <div class="transaction-main">
+      <strong data-field="description"></strong>
+      <span><span data-field="category"></span> <i>·</i> <span data-field="date"></span></span>
+    </div>
+    <div class="transaction-side">
+      <strong class="transaction-money" data-field="amount"></strong>
+      <span data-field="payment-method"></span>
+    </div>
+    <div class="row-actions">
+      <button type="button" class="row-action" data-action="edit" aria-label="Edit transaction" title="Edit transaction">✎</button>
+      <button type="button" class="row-action delete-action" data-action="delete" aria-label="Delete transaction" title="Delete transaction">×</button>
+    </div>
+  </article>
+</template>
+
+        </div>
+        <footer class="app-footer">
+          <span>SpendWise</span>
+          <span>Your money, more clearly.</span>
+          <span>Plan thoughtfully · Spend confidently</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="confirm-dialog" id="confirmation-dialog" aria-labelledby="confirm-title">
+    <section class="confirm-modal">
+      <span class="confirm-icon purple-soft" id="confirm-icon" aria-hidden="true">✓</span>
+      <span class="section-kicker" id="confirm-kicker">PLEASE CHECK THE DETAILS</span>
+      <h2 id="confirm-title">Confirm this action</h2>
+      <p class="confirm-description" id="confirm-description"></p>
+      <div class="confirm-details" id="confirm-details"></div>
+      <template id="confirm-detail-template">
+        <div class="confirm-detail"><span data-field="label"></span><strong data-field="value"></strong></div>
+      </template>
+      <p class="confirm-warning" id="confirm-warning" hidden></p>
+      <div class="confirm-actions">
+        <button class="button button-quiet" id="confirm-cancel" type="button">Go back</button>
+        <button class="button button-primary" id="confirm-accept" type="button">Confirm</button>
+      </div>
+    </section>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

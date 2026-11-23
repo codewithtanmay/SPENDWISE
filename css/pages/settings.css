@@ -1,0 +1,21 @@
+/* Settings page and category manager styles. */
+
+.settings-stack { display: flex; flex-direction: column; gap: 13px; }
+.setting-row-panel { display: flex; gap: 15px; align-items: center; padding: 21px; }
+.setting-icon { display: grid; flex: 0 0 42px; place-items: center; width: 42px; height: 42px; border-radius: 13px; font-size: 19px; }
+.setting-copy { flex: 1; min-width: 0; }
+.setting-copy h2 { margin: 0 0 6px; color: var(--text); font: 800 14px Manrope, sans-serif; }
+.setting-copy p { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.6; max-width: 650px; }
+.theme-choice { border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; background: var(--surface); color: var(--text); font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.theme-choice:hover { border-color: #C4B5FD; color: var(--purple); }
+.theme-choice span { font-size: 17px; }
+.theme-choice-dark { background: #172554; color: white; border-color: #172554; }
+.danger-setting { border-color: color-mix(in srgb, var(--danger) 20%, var(--border)); }
+.settings-feedback { color: var(--success); font-size: 11px; margin: 0 2px; }
+.about-panel { display: flex; gap: 17px; align-items: flex-start; margin-top: 5px; }
+.about-logo { display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 48px; border-radius: 15px; background: var(--navy); color: #FFFFFF; font: 800 26px Manrope, sans-serif; }
+.about-logo span { color: #C4B5FD; }
+.about-panel h2 { margin: 3px 0 6px; color: var(--text); font: 800 17px Manrope, sans-serif; }
+.about-panel p { max-width: 700px; color: var(--muted); font-size: 10.5px; line-height: 1.65; margin: 0; }
+.technology-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+.technology-chips span { padding: 5px 8px; background: var(--subtle); border: 1px solid var(--border); color: var(--muted); border-radius: 7px; font-size: 9px; font-weight: 700; }
