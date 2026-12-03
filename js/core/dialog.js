@@ -4,9 +4,10 @@ const dialog = document.getElementById('confirmation-dialog');
 const detailList = document.getElementById('confirm-details');
 const detailTemplate = document.getElementById('confirm-detail-template');
 
-export function openConfirmation({ icon = '✓', tone = 'purple-soft', kicker, title, description, details = [], warning = '', confirmLabel = 'Confirm', confirmTone = 'button-primary' }) {
+export function openConfirmation({ kind = 'default', icon = '✓', tone = 'purple-soft', kicker, title, description, details = [], warning = '', confirmLabel = 'Confirm', confirmTone = 'button-primary' }) {
   if (!dialog || !detailList || !detailTemplate) return;
 
+  dialog.dataset.kind = kind;
   document.getElementById('confirm-icon').textContent = icon;
   document.getElementById('confirm-icon').className = `confirm-icon ${tone}`;
   document.getElementById('confirm-kicker').textContent = kicker;
@@ -41,6 +42,7 @@ export function showPendingConfirmation(state) {
       { label: 'Payment method', value: item.paymentMethod },
     ];
     openConfirmation({
+      kind: 'transaction',
       icon: item.type === 'income' ? '↗' : '↘',
       tone: item.type === 'income' ? 'green-soft' : 'purple-soft',
       kicker: 'PLEASE CHECK THE DETAILS',
@@ -64,6 +66,7 @@ export function showPendingConfirmation(state) {
         ? 'Your monthly budget will be removed. You can set another one at any time.'
         : 'Your monthly spending indicator will use this amount as its limit.';
     openConfirmation({
+      kind: 'budget',
       icon: '▦',
       tone: 'purple-soft',
       kicker: 'BUDGET REVIEW',
@@ -80,6 +83,7 @@ export function showPendingConfirmation(state) {
     const item = state.pendingCategory;
     const isAdding = item.action === 'add';
     openConfirmation({
+      kind: 'category',
       icon: isAdding ? '🏷' : '×',
       tone: isAdding ? 'purple-soft' : 'red-soft',
       kicker: 'CATEGORY REVIEW',
